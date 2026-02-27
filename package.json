@@ -21,6 +21,7 @@
     "stylelint:fix": "stylelint \"src/**/*.css\" --fix",
     "typecheck": "tsc --noEmit",
     "validate": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm stylelint",
+    "commitlint": "commitlint --edit",
     "prepare": "husky",
     "db:generate": "prisma generate --schema=src/modules/infrastructure/prisma/schema.prisma",
     "db:migrate": "prisma migrate dev --schema=src/modules/infrastructure/prisma/schema.prisma",
@@ -64,6 +65,8 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@commitlint/cli": "^20.4.2",
+    "@commitlint/config-conventional": "^20.4.2",
     "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^20.19.35",
     "@types/pg": "^8.16.0",

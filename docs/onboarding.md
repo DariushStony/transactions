@@ -160,20 +160,36 @@ Handles user interaction via Next.js Server Actions.
 - `dev` — active development
 - Feature branches: `feature/<name>`, `fix/<name>`
 
-### Pre-commit Hooks
+### Git Hooks (Husky)
 
-Husky + lint-staged runs automatically on `git commit`:
+Two hooks run automatically on every commit:
+
+**`pre-commit`** — lint-staged:
 
 - **TypeScript/TSX files**: ESLint fix + Prettier format
 - **CSS files**: Stylelint fix + Prettier format
 - **JSON/MD/YAML files**: Prettier format
+
+**`commit-msg`** — commitlint:
+
+- Enforces [Conventional Commits](https://www.conventionalcommits.org/) format
+- Format: `<type>(<scope>): <subject>`
+- Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+
+Examples:
+
+```bash
+git commit -m "feat(accounts): add multi-currency support"
+git commit -m "fix: resolve settlement rounding error"
+git commit -m "docs: update onboarding guide"
+```
 
 ### Making Changes
 
 1. Create a feature branch from `dev`
 2. Make changes following the code conventions below
 3. Run `pnpm validate` to check everything passes
-4. Commit (hooks run automatically)
+4. Commit with a conventional commit message (hooks run automatically)
 5. Push and create a Pull Request
 
 ---
@@ -280,7 +296,7 @@ Person ──┬── PersonAccount ──── Account
 
 ## Deployment
 
-See [DEPLOY.md](../DEPLOY.md) for detailed deployment instructions.
+See [deploy.md](./deploy.md) for detailed deployment instructions.
 
 ### Environments
 

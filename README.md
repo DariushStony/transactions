@@ -26,6 +26,7 @@ A web application for tracking shared family expenses and calculating fair settl
 | Package Manager | pnpm                                               |
 | Deployment      | Docker + Liara PaaS                                |
 | CI/CD           | GitHub Actions                                     |
+| Commit Linting  | commitlint (Conventional Commits)                  |
 
 ## Architecture
 
@@ -94,22 +95,45 @@ Open [http://localhost:3000](http://localhost:3000) — login with **admin** / *
 
 ## Scripts
 
-| Command             | Description                        |
-| ------------------- | ---------------------------------- |
-| `pnpm dev`          | Start development server           |
-| `pnpm build`        | Production build                   |
-| `pnpm start`        | Start production server            |
-| `pnpm lint`         | Run ESLint                         |
-| `pnpm db:generate`  | Regenerate Prisma client           |
-| `pnpm db:migrate`   | Create & apply database migrations |
-| `pnpm db:push`      | Push schema changes (no migration) |
-| `pnpm db:seed`      | Seed default admin user            |
-| `pnpm typecheck`    | TypeScript type check (no emit)    |
-| `pnpm docker:build` | Build production Docker image      |
+| Command             | Description                                    |
+| ------------------- | ---------------------------------------------- |
+| `pnpm dev`          | Start development server                       |
+| `pnpm build`        | Production build                               |
+| `pnpm start`        | Start production server                        |
+| `pnpm lint`         | Run ESLint (zero warnings)                     |
+| `pnpm lint:fix`     | Run ESLint with auto-fix                       |
+| `pnpm format`       | Format all files with Prettier                 |
+| `pnpm format:check` | Check formatting without changes               |
+| `pnpm stylelint`    | Lint CSS files                                 |
+| `pnpm typecheck`    | TypeScript type check (no emit)                |
+| `pnpm validate`     | Run all checks (lint + types + format + style) |
+| `pnpm db:generate`  | Regenerate Prisma client                       |
+| `pnpm db:migrate`   | Create & apply database migrations             |
+| `pnpm db:push`      | Push schema changes (no migration)             |
+| `pnpm db:seed`      | Seed default admin user                        |
+| `pnpm docker:build` | Build production Docker image                  |
+
+## Commit Convention
+
+This project enforces [Conventional Commits](https://www.conventionalcommits.org/) via **commitlint** + Husky `commit-msg` hook.
+
+```
+<type>(<scope>): <subject>
+```
+
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+
+Examples:
+
+```bash
+git commit -m "feat(accounts): add multi-currency support"
+git commit -m "fix: resolve settlement calculation rounding"
+git commit -m "docs: update onboarding guide"
+```
 
 ## Deployment
 
-See [DEPLOY.md](DEPLOY.md) for full deployment instructions covering:
+See [docs/deploy.md](docs/deploy.md) for full deployment instructions covering:
 
 - Local development setup
 - Staging / demo environment
@@ -118,6 +142,15 @@ See [DEPLOY.md](DEPLOY.md) for full deployment instructions covering:
 - Environment variables reference
 - Database migration strategy
 - Security checklist
+
+## Documentation
+
+| Document                                     | Description                          |
+| -------------------------------------------- | ------------------------------------ |
+| [docs/onboarding.md](docs/onboarding.md)     | Getting started for new developers   |
+| [docs/architecture.md](docs/architecture.md) | Architecture Decision Records (ADRs) |
+| [docs/code-style.md](docs/code-style.md)     | Coding conventions & editor setup    |
+| [docs/deploy.md](docs/deploy.md)             | Deployment & infrastructure guide    |
 
 ## License
 

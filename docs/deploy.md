@@ -1,6 +1,6 @@
-# Deployment Guide — Family Financial Settlement
+# Deployment Guide
 
-This guide covers development, staging, and production deployment.
+This guide covers development, staging, and production deployment for Family Financial Settlement.
 
 ---
 
