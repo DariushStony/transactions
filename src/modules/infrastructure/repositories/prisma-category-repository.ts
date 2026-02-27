@@ -68,8 +68,11 @@ export class PrismaCategoryRepository implements ICategoryRepository {
   }
 
   async existsByName(name: string): Promise<boolean> {
+    const isDesktop = process.env.DESKTOP_MODE === 'true';
     const count = await this.prisma.category.count({
-      where: { name: { equals: name, mode: 'insensitive' } },
+      where: {
+        name: isDesktop ? { equals: name } : { equals: name, mode: 'insensitive' as const },
+      },
     });
     return count > 0;
   }

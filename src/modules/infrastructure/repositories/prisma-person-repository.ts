@@ -61,8 +61,11 @@ export class PrismaPersonRepository implements IPersonRepository {
   }
 
   async existsByName(name: string): Promise<boolean> {
+    const isDesktop = process.env.DESKTOP_MODE === 'true';
     const count = await this.prisma.person.count({
-      where: { name: { equals: name, mode: 'insensitive' } },
+      where: {
+        name: isDesktop ? { equals: name } : { equals: name, mode: 'insensitive' as const },
+      },
     });
     return count > 0;
   }

@@ -1,0 +1,58 @@
+appId: com.family.financial-settlement
+productName: Family Financial Settlement
+copyright: Copyright © 2026 Dariush Hadipour
+
+directories:
+  buildResources: resources
+  output: release
+
+files:
+  - dist-electron/**/*
+  - .next/standalone/**/*
+  - .next/static/**/*
+  - public/**/*
+  - electron/prisma/schema.prisma
+  - package.json
+  - '!node_modules/.cache'
+  - '!**/*.ts'
+  - '!**/*.map'
+
+# ─── macOS ──────────────────────────────────────
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.finance
+  icon: resources/icon.icns
+
+# ─── Windows ────────────────────────────────────
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+
+# ─── Linux ──────────────────────────────────────
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Finance
+  icon: resources/icon.png
+
+# ─── Extra metadata ────────────────────────────
+extraMetadata:
+  main: dist-electron/electron/main.js

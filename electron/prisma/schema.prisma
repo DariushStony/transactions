@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ─────────────────────────────────────────────
+// Person
+// ─────────────────────────────────────────────
+model Person {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  accounts PersonOnAccount[]
+
+  @@map("persons")
+}
+
+// ─────────────────────────────────────────────
+// Account
+// ─────────────────────────────────────────────
+model Account {
+  id         String   @id @default(uuid())
+  name       String
+  cardNumber String   @map("card_number")
+  bankName   String   @map("bank_name")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  persons              PersonOnAccount[]
+  actualTransactions   Transaction[]     @relation("ActualAccount")
+  intendedTransactions Transaction[]     @relation("IntendedAccount")
+  settlementsFrom      Settlement[]      @relation("FromAccount")
+  settlementsTo        Settlement[]      @relation("ToAccount")
+
+  @@map("accounts")
+}
+
+// ─────────────────────────────────────────────
+// Person ↔ Account (Many-to-Many)
+// ─────────────────────────────────────────────
+model PersonOnAccount {
+  personId  String @map("person_id")
+  accountId String @map("account_id")
+
+  person  Person  @relation(fields: [personId], references: [id], onDelete: Cascade)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@id([personId, accountId])
+  @@map("persons_on_accounts")
+}
+
+// ─────────────────────────────────────────────
+// Category
+// ─────────────────────────────────────────────
+model Category {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  color     String // hex color e.g. #FF5733
+  icon      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  transactions Transaction[]
+
+  @@map("categories")
+}
+
+// ─────────────────────────────────────────────
+// Transaction
+// ─────────────────────────────────────────────
+model Transaction {
+  id                String   @id @default(uuid())
+  title             String
+  description       String   @default("")
+  amount            Decimal
+  categoryId        String   @map("category_id")
+  actualAccountId   String   @map("actual_account_id")
+  intendedAccountId String?  @map("intended_account_id")
+  transactionDate   DateTime @map("transaction_date")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  category        Category @relation(fields: [categoryId], references: [id])
+  actualAccount   Account  @relation("ActualAccount", fields: [actualAccountId], references: [id])
+  intendedAccount Account? @relation("IntendedAccount", fields: [intendedAccountId], references: [id])
+
+  settlement Settlement?
+
+  @@index([transactionDate])
+  @@index([categoryId])
+  @@index([actualAccountId])
+  @@index([intendedAccountId])
+  @@map("transactions")
+}
+
+// ─────────────────────────────────────────────
+// Settlement
+// ─────────────────────────────────────────────
+model Settlement {
+  id            String    @id @default(uuid())
+  transactionId String    @unique @map("transaction_id")
+  fromAccountId String    @map("from_account_id")
+  toAccountId   String    @map("to_account_id")
+  amount        Decimal
+  isConfirmed   Boolean   @default(false) @map("is_confirmed")
+  confirmedAt   DateTime? @map("confirmed_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  fromAccount Account     @relation("FromAccount", fields: [fromAccountId], references: [id])
+  toAccount   Account     @relation("ToAccount", fields: [toAccountId], references: [id])
+
+  @@index([fromAccountId])
+  @@index([toAccountId])
+  @@index([isConfirmed])
+  @@map("settlements")
+}
+
+// ─────────────────────────────────────────────
+// Admin User (simple auth)
+// ─────────────────────────────────────────────
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}

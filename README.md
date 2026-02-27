@@ -18,7 +18,9 @@ A web application for tracking shared family expenses and calculating fair settl
 | --------------- | -------------------------------------------------- |
 | Framework       | Next.js 16 (App Router, Server Components/Actions) |
 | Language        | TypeScript 5.9 (strict mode)                       |
-| Database        | PostgreSQL 16 + Prisma 7 (driver adapter)          |
+| Database (Web)  | PostgreSQL 16 + Prisma 7 (driver adapter)          |
+| Database (Desk) | SQLite + better-sqlite3 (embedded)                 |
+| Desktop         | Electron 40 + electron-builder                     |
 | Styling         | Tailwind CSS 4                                     |
 | Charts          | Recharts 3                                         |
 | Auth            | jose (JWT) + bcryptjs                              |
@@ -31,14 +33,14 @@ A web application for tracking shared family expenses and calculating fair settl
 ## Architecture
 
 ```
-src/
+src/                          # Web application (Next.js)
 ├── modules/
-│   ├── domain/            # Entities, Value Objects, Repository interfaces, Services, Strategies
-│   ├── application/       # Use Cases, DTOs, Mappers
-│   ├── infrastructure/    # Prisma schema, Repository implementations, DB client
-│   └── presentation/      # Server Actions, Zod validators
-├── components/            # React UI components
-├── app/                   # Next.js App Router pages
+│   ├── domain/               # Entities, Value Objects, Repository interfaces, Services, Strategies
+│   ├── application/          # Use Cases, DTOs, Mappers
+│   ├── infrastructure/       # Prisma schema, Repository implementations, DB client
+│   └── presentation/         # Server Actions, Zod validators
+├── components/               # React UI components
+├── app/                      # Next.js App Router pages
 │   ├── login/
 │   └── dashboard/
 │       ├── persons/
@@ -47,8 +49,22 @@ src/
 │       ├── transactions/
 │       ├── settlements/
 │       └── reports/
-├── lib/                   # Auth helpers, DI container
-└── middleware.ts           # Route protection
+├── lib/                      # Auth helpers, DI container
+├── types/                    # Global type declarations (desktop.d.ts)
+└── middleware.ts              # Route protection
+
+electron/                     # Desktop application (Electron)
+├── main.ts                   # Electron main process — window, lifecycle, server
+├── preload.ts                # Preload script — contextBridge API
+├── init-db.ts                # Production-only SQLite bootstrapper (raw SQL)
+├── seed.ts                   # Dev seed script — admin user via Prisma
+├── prisma/
+│   └── schema.prisma         # SQLite Prisma schema (mirrors PostgreSQL schema)
+└── tsconfig.json             # Electron-specific TypeScript config
+
+resources/                    # App icons for electron-builder
+dist-electron/                # Compiled Electron JS (git-ignored)
+release/                      # Packaged installers (git-ignored)
 ```
 
 ## Quick Start
@@ -113,6 +129,50 @@ Open [http://localhost:3000](http://localhost:3000) — login with **admin** / *
 | `pnpm db:seed`      | Seed default admin user                        |
 | `pnpm docker:build` | Build production Docker image                  |
 
+## Desktop App (Electron)
+
+The project also ships as a **standalone desktop application** powered by Electron + SQLite. No server, Docker, or internet connection required — install it on any macOS, Windows, or Linux machine.
+
+See [docs/desktop.md](docs/desktop.md) for full desktop development and build documentation.
+
+### Desktop Quick Start
+
+```bash
+# 1. Generate Prisma client for SQLite
+DESKTOP_MODE=true DATABASE_URL="file:./electron/dev.db" pnpm desktop:db:generate
+
+# 2. Push the schema to create the dev database
+DESKTOP_MODE=true DATABASE_URL="file:./electron/dev.db" pnpm desktop:db:push
+
+# 3. Seed the admin user
+pnpm desktop:seed
+
+# 4. Launch the desktop app in development mode
+pnpm desktop:dev
+```
+
+Login with **admin** / **admin123**.
+
+### Desktop Scripts
+
+| Command                    | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `pnpm desktop:dev`         | Start desktop app in development mode      |
+| `pnpm desktop:build`       | Build installer for all platforms          |
+| `pnpm desktop:build:mac`   | Build macOS `.dmg` installer               |
+| `pnpm desktop:build:win`   | Build Windows `.exe` installer (NSIS)      |
+| `pnpm desktop:build:linux` | Build Linux `.AppImage` / `.deb` installer |
+| `pnpm desktop:db:generate` | Generate Prisma client for SQLite          |
+| `pnpm desktop:db:push`     | Push schema to the SQLite dev database     |
+| `pnpm desktop:seed`        | Seed admin user into the SQLite database   |
+
+### How It Works
+
+- **Development**: Next.js dev server runs on `localhost:3000`; Electron loads it in a native window.
+- **Production**: Next.js standalone server is bundled inside the Electron app and started automatically.
+- **Database**: An embedded SQLite file is stored in the user data directory (`~/Library/Application Support/` on macOS, `%APPDATA%` on Windows).
+- **First Launch**: Tables are created and the admin user is seeded automatically.
+
 ## Commit Convention
 
 This project enforces [Conventional Commits](https://www.conventionalcommits.org/) via **commitlint** + Husky `commit-msg` hook.
@@ -151,6 +211,7 @@ See [docs/deploy.md](docs/deploy.md) for full deployment instructions covering:
 | [docs/architecture.md](docs/architecture.md) | Architecture Decision Records (ADRs) |
 | [docs/code-style.md](docs/code-style.md)     | Coding conventions & editor setup    |
 | [docs/deploy.md](docs/deploy.md)             | Deployment & infrastructure guide    |
+| [docs/desktop.md](docs/desktop.md)           | Desktop app (Electron) guide         |
 
 ## License
 

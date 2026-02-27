@@ -41,3 +41,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# electron / desktop
+/dist-electron/
+/release/
+electron/dev.db
+electron/dev.db-journal
+electron/dev.db-wal

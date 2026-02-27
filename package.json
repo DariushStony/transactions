@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Family Financial Settlement WebApp — track shared expenses and calculate fair settlements between family members",
   "private": true,
+  "main": "dist-electron/electron/main.js",
   "author": "Dariush Hadipour",
   "license": "UNLICENSED",
   "engines": {
@@ -30,7 +31,15 @@
     "db:seed": "npx tsx prisma/seed.ts",
     "docker:build": "docker build -t family-settlement .",
     "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "desktop:dev": "cross-env DESKTOP_MODE=true DATABASE_URL=file:./electron/dev.db prisma generate --schema=electron/prisma/schema.prisma && tsc -p electron/tsconfig.json && concurrently -n next,electron \"cross-env DESKTOP_MODE=true DATABASE_URL=file:./electron/dev.db JWT_SECRET=desktop-local-secret-key next dev\" \"wait-on http://127.0.0.1:3000 && cross-env NODE_ENV=development DESKTOP_MODE=true DATABASE_URL=file:./electron/dev.db JWT_SECRET=desktop-local-secret-key electron dist-electron/electron/main.js\"",
+    "desktop:build": "cross-env DESKTOP_MODE=true next build && tsc -p electron/tsconfig.json && electron-rebuild -m . -o better-sqlite3 && electron-builder",
+    "desktop:build:mac": "cross-env DESKTOP_MODE=true next build && tsc -p electron/tsconfig.json && electron-rebuild -m . -o better-sqlite3 && electron-builder --mac",
+    "desktop:build:win": "cross-env DESKTOP_MODE=true next build && tsc -p electron/tsconfig.json && electron-rebuild -m . -o better-sqlite3 && electron-builder --win",
+    "desktop:build:linux": "cross-env DESKTOP_MODE=true next build && tsc -p electron/tsconfig.json && electron-rebuild -m . -o better-sqlite3 && electron-builder --linux",
+    "desktop:db:generate": "cross-env DESKTOP_MODE=true prisma generate --schema=electron/prisma/schema.prisma",
+    "desktop:db:push": "cross-env DESKTOP_MODE=true prisma db push --schema=electron/prisma/schema.prisma",
+    "desktop:seed": "cross-env DESKTOP_MODE=true DATABASE_URL=file:./electron/dev.db tsx electron/seed.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,mts}": [
@@ -67,7 +76,10 @@
   "devDependencies": {
     "@commitlint/cli": "^20.4.2",
     "@commitlint/config-conventional": "^20.4.2",
+    "@electron/rebuild": "^4.0.3",
+    "@prisma/adapter-better-sqlite3": "^7.4.1",
     "@tailwindcss/postcss": "^4.2.1",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20.19.35",
     "@types/pg": "^8.16.0",
     "@types/react": "^19.2.14",
@@ -75,6 +87,11 @@
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
+    "better-sqlite3": "^12.6.2",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
     "eslint": "^9.39.3",
     "eslint-config-next": "16.1.6",
     "eslint-config-prettier": "^10.1.8",
@@ -89,6 +106,13 @@
     "stylelint-config-tailwindcss": "^1.0.1",
     "tailwindcss": "^4.2.1",
     "tsx": "^4.19.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "better-sqlite3"
+    ]
   }
 }
