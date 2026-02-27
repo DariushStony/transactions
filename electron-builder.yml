@@ -6,11 +6,12 @@ directories:
   buildResources: resources
   output: release
 
+asar: false
+npmRebuild: false
+
 files:
   - dist-electron/**/*
   - .next/standalone/**/*
-  - .next/static/**/*
-  - public/**/*
   - electron/prisma/schema.prisma
   - package.json
   - '!node_modules/.cache'
@@ -52,6 +53,7 @@ linux:
         - x64
   category: Finance
   icon: resources/icon.png
+  maintainer: Dariush Hadipour <dariush@hadipour.dev>
 
 # ─── Extra metadata ────────────────────────────
 extraMetadata:

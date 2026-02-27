@@ -62,10 +62,10 @@ export class PrismaPersonRepository implements IPersonRepository {
 
   async existsByName(name: string): Promise<boolean> {
     const isDesktop = process.env.DESKTOP_MODE === 'true';
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const nameFilter: any = isDesktop ? { equals: name } : { equals: name, mode: 'insensitive' };
     const count = await this.prisma.person.count({
-      where: {
-        name: isDesktop ? { equals: name } : { equals: name, mode: 'insensitive' as const },
-      },
+      where: { name: nameFilter },
     });
     return count > 0;
   }

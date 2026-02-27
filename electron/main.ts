@@ -6,13 +6,12 @@
  * In production it starts the standalone Next.js server as a child process.
  */
 
-import { app, BrowserWindow, shell } from 'electron';
+import { app, BrowserWindow, shell, utilityProcess, type UtilityProcess } from 'electron';
 import path from 'node:path';
-import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
 let mainWindow: BrowserWindow | null = null;
-let serverProcess: ChildProcess | null = null;
+let serverProcess: UtilityProcess | null = null;
 
 const isDev = !app.isPackaged;
 const PORT = isDev ? 3000 : 3456; // Use a different port in production to avoid conflicts
@@ -58,14 +57,17 @@ function startProductionServer(): Promise<void> {
       return;
     }
 
-    const env: NodeJS.ProcessEnv = {
-      ...process.env,
+    const env: Record<string, string> = {
       PORT: String(PORT),
       HOSTNAME: '127.0.0.1',
       NODE_ENV: 'production',
+      DATABASE_URL: process.env.DATABASE_URL ?? '',
+      DESKTOP_MODE: 'true',
+      JWT_SECRET: process.env.JWT_SECRET ?? 'desktop-local-secret-key',
     };
 
-    serverProcess = spawn(process.execPath, [serverPath], {
+    // utilityProcess.fork runs in a hidden helper — no dock icon on macOS
+    serverProcess = utilityProcess.fork(serverPath, [], {
       env,
       cwd: path.join(getAppRoot(), '.next', 'standalone'),
       stdio: 'pipe',
@@ -88,10 +90,17 @@ function startProductionServer(): Promise<void> {
       console.error('[server:err]', data.toString());
     });
 
-    serverProcess.on('error', (err) => {
+    serverProcess.on('spawn', () => {
+      // eslint-disable-next-line no-console
+      console.log('[desktop] Next.js server process spawned');
+    });
+
+    serverProcess.on('exit', (code) => {
+      // eslint-disable-next-line no-console
+      console.log('[desktop] Next.js server exited with code', code);
       if (!resolved) {
         resolved = true;
-        reject(err);
+        reject(new Error(`Server exited with code ${code}`));
       }
     });
 

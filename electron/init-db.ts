@@ -6,9 +6,32 @@
  * This avoids requiring the Prisma CLI at runtime in the packaged app.
  */
 
-import Database from 'better-sqlite3';
 import { hashSync } from 'bcryptjs';
 import { randomUUID } from 'node:crypto';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { app } from 'electron';
+
+/**
+ * Resolve better-sqlite3 from the Next.js standalone node_modules.
+ *
+ * In the packaged app (asar: false) electron-builder copies resolved files
+ * to disk, so regular module resolution works.  We use `createRequire`
+ * anchored at the standalone directory so Node resolves `better-sqlite3`
+ * from `.next/standalone/node_modules/` — the copy that was rebuilt for
+ * Electron's ABI by our build script.
+ */
+function loadBetterSqlite3() {
+  if (!app.isPackaged) {
+    // Dev mode — use the copy electron-rebuild built in the project root
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('better-sqlite3');
+  }
+
+  const standaloneDir = path.join(app.getAppPath(), '.next', 'standalone');
+  const standaloneRequire = createRequire(path.join(standaloneDir, '__module_resolver.js'));
+  return standaloneRequire('better-sqlite3');
+}
 
 const CREATE_TABLES_SQL = `
   CREATE TABLE IF NOT EXISTS persons (
@@ -98,7 +121,8 @@ const CREATE_TABLES_SQL = `
  * Safe to call multiple times (uses IF NOT EXISTS / UPSERT).
  */
 export function initializeDatabase(dbPath: string): void {
-  const db = new Database(dbPath);
+  const BetterSqlite3 = loadBetterSqlite3();
+  const db = new BetterSqlite3(dbPath);
 
   // Enable WAL mode for better concurrent read performance
   db.pragma('journal_mode = WAL');

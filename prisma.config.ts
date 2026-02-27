@@ -19,7 +19,7 @@ const schemaPath = isDesktop
   : path.join(__dirname, 'src/modules/infrastructure/prisma/schema.prisma');
 
 const databaseUrl = isDesktop
-  ? process.env.DATABASE_URL || 'file:./desktop/dev.db'
+  ? process.env.DATABASE_URL || 'file:./electron/dev.db'
   : // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     process.env.DATABASE_URL!;
 
