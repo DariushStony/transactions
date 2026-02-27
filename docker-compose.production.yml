@@ -1,0 +1,18 @@
+# ═══════════════════════════════════════════════════════
+# PRODUCTION — app only (DB is Liara managed PostgreSQL)
+# Usage: docker compose -f docker-compose.production.yml up -d
+# Or deploy directly to Liara via `liara deploy`
+# ═══════════════════════════════════════════════════════
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: settlement_production_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: production

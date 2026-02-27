@@ -1,19 +1,41 @@
 {
-  "name": "transaction",
-  "version": "0.1.0",
+  "name": "family-financial-settlement",
+  "version": "1.0.0",
+  "description": "Family Financial Settlement WebApp — track shared expenses and calculate fair settlements between family members",
   "private": true,
+  "author": "Dariush",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate --schema=src/modules/infrastructure/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=src/modules/infrastructure/prisma/schema.prisma",
+    "db:migrate:deploy": "prisma migrate deploy --schema=src/modules/infrastructure/prisma/schema.prisma",
+    "db:push": "prisma db push --schema=src/modules/infrastructure/prisma/schema.prisma",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "docker:build": "docker build -t family-settlement .",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "prisma": {
+    "schema": "src/modules/infrastructure/prisma/schema.prisma"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.4.1",
     "@prisma/client": "^7.4.1",
     "bcryptjs": "^3.0.3",
     "date-fns": "^4.1.0",
+    "dotenv": "^17.3.1",
     "jose": "^6.1.3",
     "next": "16.1.6",
+    "pg": "^8.19.0",
     "prisma": "^7.4.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -24,11 +46,14 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^20.19.35",
+    "@types/pg": "^8.16.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
     "eslint": "^9.39.3",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4.2.1",
+    "tsx": "^4.19.0",
     "typescript": "^5.9.3"
   }
 }

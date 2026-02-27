@@ -1,0 +1,13 @@
+{
+  "platform": "docker",
+  "app": "family-settlement",
+  "port": 3000,
+  "disks": [],
+  "healthCheck": {
+    "command": "curl -f http://localhost:3000/ || exit 1",
+    "interval": "30s",
+    "timeout": "10s",
+    "retries": 3,
+    "startPeriod": "40s"
+  }
+}
