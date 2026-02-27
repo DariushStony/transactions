@@ -1,15 +1,15 @@
-import { Person } from "@/modules/domain/entities/Person";
-import { Account } from "@/modules/domain/entities/Account";
-import { Category } from "@/modules/domain/entities/Category";
-import { Transaction } from "@/modules/domain/entities/Transaction";
-import { Settlement } from "@/modules/domain/entities/Settlement";
+import { type Person } from '@/modules/domain/entities/person';
+import { type Account } from '@/modules/domain/entities/account';
+import { type Category } from '@/modules/domain/entities/category';
+import { type Transaction } from '@/modules/domain/entities/transaction';
+import { type Settlement } from '@/modules/domain/entities/settlement';
 import {
-  PersonDTO,
-  AccountDTO,
-  CategoryDTO,
-  TransactionDTO,
-  SettlementDTO,
-} from "../dtos";
+  type PersonDTO,
+  type AccountDTO,
+  type CategoryDTO,
+  type TransactionDTO,
+  type SettlementDTO,
+} from '../dtos';
 
 /**
  * Mappers

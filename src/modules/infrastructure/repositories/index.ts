@@ -1,5 +1,5 @@
-export { PrismaPersonRepository } from "./PrismaPersonRepository";
-export { PrismaAccountRepository } from "./PrismaAccountRepository";
-export { PrismaCategoryRepository } from "./PrismaCategoryRepository";
-export { PrismaTransactionRepository } from "./PrismaTransactionRepository";
-export { PrismaSettlementRepository } from "./PrismaSettlementRepository";
+export { PrismaPersonRepository } from './prisma-person-repository';
+export { PrismaAccountRepository } from './prisma-account-repository';
+export { PrismaCategoryRepository } from './prisma-category-repository';
+export { PrismaTransactionRepository } from './prisma-transaction-repository';
+export { PrismaSettlementRepository } from './prisma-settlement-repository';

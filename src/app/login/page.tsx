@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
-import { login } from "@/modules/presentation/actions/authActions";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card } from '@/components/ui/card';
+import { login } from '@/modules/presentation/actions/auth-actions';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function LoginPage() {
     const result = await login(formData);
 
     if (result.success) {
-      router.push("/dashboard");
+      router.push('/dashboard');
       router.refresh();
     } else {
       setError(result.error);
@@ -31,23 +31,13 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-foreground">
-            Family Financial Settlement
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Sign in to manage your family&apos;s finances
-          </p>
+          <h1 className="text-2xl font-bold text-foreground">Family Financial Settlement</h1>
+          <p className="text-sm text-muted mt-1">Sign in to manage your family&apos;s finances</p>
         </div>
 
         <Card>
           <form action={handleSubmit} className="space-y-4">
-            <Input
-              name="username"
-              label="Username"
-              placeholder="admin"
-              required
-              autoFocus
-            />
+            <Input name="username" label="Username" placeholder="admin" required autoFocus />
             <Input
               name="password"
               label="Password"
@@ -57,7 +47,7 @@ export default function LoginPage() {
             />
             {error && <p className="text-sm text-danger">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
+              {loading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
         </Card>

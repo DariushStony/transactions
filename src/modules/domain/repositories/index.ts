@@ -1,8 +1,5 @@
-export type { IPersonRepository } from "./IPersonRepository";
-export type { IAccountRepository } from "./IAccountRepository";
-export type { ICategoryRepository } from "./ICategoryRepository";
-export type { ITransactionRepository } from "./ITransactionRepository";
-export type {
-  ISettlementRepository,
-  AccountBalance,
-} from "./ISettlementRepository";
+export type { IPersonRepository } from './i-person-repository';
+export type { IAccountRepository } from './i-account-repository';
+export type { ICategoryRepository } from './i-category-repository';
+export type { ITransactionRepository } from './i-transaction-repository';
+export type { ISettlementRepository, AccountBalance } from './i-settlement-repository';

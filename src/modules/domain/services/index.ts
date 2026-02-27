@@ -1,3 +1,3 @@
-export { SettlementEngine } from "./SettlementEngine";
-export type { SettlementAction } from "./SettlementEngine";
-export { BalanceCalculator } from "./BalanceCalculator";
+export { SettlementEngine } from './settlement-engine';
+export type { SettlementAction } from './settlement-engine';
+export { BalanceCalculator } from './balance-calculator';

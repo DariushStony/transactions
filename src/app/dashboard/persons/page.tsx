@@ -1,8 +1,8 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { PersonList } from "./PersonList";
-import { container } from "@/lib/di/container";
+import { PageHeader } from '@/components/layout/page-header';
+import { PersonList } from './person-list';
+import { container } from '@/lib/di/container';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default async function PersonsPage() {
   const persons = await container.getPersons.execute();

@@ -1,3 +1,3 @@
-export { UniqueId } from "./UniqueId";
-export { Money } from "./Money";
-export { DateRange } from "./DateRange";
+export { UniqueId } from './unique-id';
+export { Money } from './money';
+export { DateRange } from './date-range';

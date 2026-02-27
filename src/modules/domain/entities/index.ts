@@ -1,5 +1,5 @@
-export { Person } from "./Person";
-export { Account } from "./Account";
-export { Category } from "./Category";
-export { Transaction } from "./Transaction";
-export { Settlement } from "./Settlement";
+export { Person } from './person';
+export { Account } from './account';
+export { Category } from './category';
+export { Transaction } from './transaction';
+export { Settlement } from './settlement';

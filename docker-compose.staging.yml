@@ -8,7 +8,7 @@ services:
     container_name: settlement_staging_db
     restart: unless-stopped
     ports:
-      - "5433:5432"
+      - '5433:5432'
     environment:
       POSTGRES_USER: staging_user
       POSTGRES_PASSWORD: ${DB_PASSWORD:-staging_secure_password}
@@ -16,7 +16,7 @@ services:
     volumes:
       - staging_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U staging_user"]
+      test: ['CMD-SHELL', 'pg_isready -U staging_user']
       interval: 5s
       timeout: 5s
       retries: 5
@@ -28,9 +28,9 @@ services:
     container_name: settlement_staging_app
     restart: unless-stopped
     ports:
-      - "3001:3000"
+      - '3001:3000'
     environment:
-      DATABASE_URL: "postgresql://staging_user:${DB_PASSWORD:-staging_secure_password}@db:5432/family_settlement_staging?schema=public"
+      DATABASE_URL: 'postgresql://staging_user:${DB_PASSWORD:-staging_secure_password}@db:5432/family_settlement_staging?schema=public'
       JWT_SECRET: ${JWT_SECRET:-staging-jwt-secret-change-me}
       NODE_ENV: production
     depends_on:

@@ -4,4 +4,4 @@ export {
   DuplicateEntityError,
   InvalidOperationError,
   ValidationError,
-} from "./DomainErrors";
+} from './domain-errors';

@@ -1,8 +1,8 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { TransactionList } from "./TransactionList";
-import { container } from "@/lib/di/container";
+import { PageHeader } from '@/components/layout/page-header';
+import { TransactionList } from './transaction-list';
+import { container } from '@/lib/di/container';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default async function TransactionsPage() {
   const [transactions, categories, accounts] = await Promise.all([
@@ -13,10 +13,7 @@ export default async function TransactionsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Transactions"
-        description="Record and manage spending"
-      />
+      <PageHeader title="Transactions" description="Record and manage spending" />
       <TransactionList
         initialTransactions={transactions}
         categories={categories}

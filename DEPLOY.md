@@ -19,12 +19,12 @@ This guide covers development, staging, and production deployment.
 
 ## Prerequisites
 
-| Tool         | Version  | Install                              |
-| ------------ | -------- | ------------------------------------ |
-| Node.js      | >= 22    | `brew install node` / [nodejs.org]   |
-| pnpm         | >= 10    | `corepack enable && corepack prepare pnpm@latest --activate` |
-| Docker       | >= 24    | [docker.com/desktop](https://docker.com/desktop)             |
-| Liara CLI    | latest   | `npm i -g @liara/cli`               |
+| Tool      | Version | Install                                                      |
+| --------- | ------- | ------------------------------------------------------------ |
+| Node.js   | >= 22   | `brew install node` / [nodejs.org]                           |
+| pnpm      | >= 10   | `corepack enable && corepack prepare pnpm@latest --activate` |
+| Docker    | >= 24   | [docker.com/desktop](https://docker.com/desktop)             |
+| Liara CLI | latest  | `npm i -g @liara/cli`                                        |
 
 ---
 
@@ -111,11 +111,11 @@ liara deploy --app family-settlement-staging
 3. **Create an App** → Docker platform → name: `family-settlement`
 4. **Set environment variables** in the Liara dashboard:
 
-| Key            | Value                                             |
-| -------------- | ------------------------------------------------- |
+| Key            | Value                                               |
+| -------------- | --------------------------------------------------- |
 | `DATABASE_URL` | `postgresql://USER:PASS@HOST:PORT/DB?schema=public` |
-| `JWT_SECRET`   | (generate: `openssl rand -base64 32`)             |
-| `NODE_ENV`     | `production`                                      |
+| `JWT_SECRET`   | (generate: `openssl rand -base64 32`)               |
+| `NODE_ENV`     | `production`                                        |
 
 ### 2. Deploy manually (first time)
 
@@ -163,13 +163,13 @@ Go to **GitHub → Repo → Settings → Secrets and variables → Actions**.
 
 Create these secrets for each environment (`staging` / `production`):
 
-| Secret                       | Description                             |
-| ---------------------------- | --------------------------------------- |
-| `LIARA_API_TOKEN`            | Get from `liara token:create`           |
-| `LIARA_APP_NAME`             | `family-settlement` (production)        |
-| `LIARA_APP_NAME_STAGING`     | `family-settlement-staging` (staging)   |
-| `DATABASE_URL`               | PostgreSQL connection string            |
-| `JWT_SECRET`                 | Strong random secret                    |
+| Secret                   | Description                           |
+| ------------------------ | ------------------------------------- |
+| `LIARA_API_TOKEN`        | Get from `liara token:create`         |
+| `LIARA_APP_NAME`         | `family-settlement` (production)      |
+| `LIARA_APP_NAME_STAGING` | `family-settlement-staging` (staging) |
+| `DATABASE_URL`           | PostgreSQL connection string          |
+| `JWT_SECRET`             | Strong random secret                  |
 
 ### Create GitHub Environments
 
@@ -182,11 +182,11 @@ Create these secrets for each environment (`staging` / `production`):
 
 ## Environment Variables
 
-| Variable       | Required | Description                          | Example                                                    |
-| -------------- | -------- | ------------------------------------ | ---------------------------------------------------------- |
-| `DATABASE_URL` | ✅        | PostgreSQL connection string         | `postgresql://user:pass@host:5432/db?schema=public`        |
-| `JWT_SECRET`   | ✅        | Secret for signing JWT tokens        | `openssl rand -base64 32`                                  |
-| `NODE_ENV`     | ❌        | Environment name                     | `development` / `staging` / `production`                   |
+| Variable       | Required | Description                   | Example                                             |
+| -------------- | -------- | ----------------------------- | --------------------------------------------------- |
+| `DATABASE_URL` | ✅       | PostgreSQL connection string  | `postgresql://user:pass@host:5432/db?schema=public` |
+| `JWT_SECRET`   | ✅       | Secret for signing JWT tokens | `openssl rand -base64 32`                           |
+| `NODE_ENV`     | ❌       | Environment name              | `development` / `staging` / `production`            |
 
 ### File per environment
 

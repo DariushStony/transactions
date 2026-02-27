@@ -1,5 +1,5 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { ReportsDashboard } from "./ReportsDashboard";
+import { PageHeader } from '@/components/layout/page-header';
+import { ReportsDashboard } from './reports-dashboard';
 
 export default function ReportsPage() {
   return (

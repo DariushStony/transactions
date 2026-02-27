@@ -1,5 +1,5 @@
-export { CreateTransactionUseCase } from "./CreateTransactionUseCase";
-export { UpdateTransactionUseCase } from "./UpdateTransactionUseCase";
-export { DeleteTransactionUseCase } from "./DeleteTransactionUseCase";
-export { GetTransactionsUseCase } from "./GetTransactionsUseCase";
-export { GetTransactionByIdUseCase } from "./GetTransactionByIdUseCase";
+export { CreateTransactionUseCase } from './create-transaction-use-case';
+export { UpdateTransactionUseCase } from './update-transaction-use-case';
+export { DeleteTransactionUseCase } from './delete-transaction-use-case';
+export { GetTransactionsUseCase } from './get-transactions-use-case';
+export { GetTransactionByIdUseCase } from './get-transaction-by-id-use-case';

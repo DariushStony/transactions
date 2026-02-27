@@ -14,18 +14,18 @@ A web application for tracking shared family expenses and calculating fair settl
 
 ## Tech Stack
 
-| Layer            | Technology                                      |
-| ---------------- | ----------------------------------------------- |
-| Framework        | Next.js 16 (App Router, Server Components/Actions) |
-| Language         | TypeScript 5.9 (strict mode)                    |
-| Database         | PostgreSQL 16 + Prisma 7 (driver adapter)       |
-| Styling          | Tailwind CSS 4                                  |
-| Charts           | Recharts 3                                      |
-| Auth             | jose (JWT) + bcryptjs                           |
-| Validation       | Zod 4                                           |
-| Package Manager  | pnpm                                            |
-| Deployment       | Docker + Liara PaaS                             |
-| CI/CD            | GitHub Actions                                  |
+| Layer           | Technology                                         |
+| --------------- | -------------------------------------------------- |
+| Framework       | Next.js 16 (App Router, Server Components/Actions) |
+| Language        | TypeScript 5.9 (strict mode)                       |
+| Database        | PostgreSQL 16 + Prisma 7 (driver adapter)          |
+| Styling         | Tailwind CSS 4                                     |
+| Charts          | Recharts 3                                         |
+| Auth            | jose (JWT) + bcryptjs                              |
+| Validation      | Zod 4                                              |
+| Package Manager | pnpm                                               |
+| Deployment      | Docker + Liara PaaS                                |
+| CI/CD           | GitHub Actions                                     |
 
 ## Architecture
 
@@ -94,18 +94,18 @@ Open [http://localhost:3000](http://localhost:3000) — login with **admin** / *
 
 ## Scripts
 
-| Command            | Description                          |
-| ------------------ | ------------------------------------ |
-| `pnpm dev`         | Start development server             |
-| `pnpm build`       | Production build                     |
-| `pnpm start`       | Start production server              |
-| `pnpm lint`        | Run ESLint                           |
-| `pnpm db:generate` | Regenerate Prisma client             |
-| `pnpm db:migrate`  | Create & apply database migrations   |
-| `pnpm db:push`     | Push schema changes (no migration)   |
-| `pnpm db:seed`     | Seed default admin user              |
-| `pnpm typecheck`   | TypeScript type check (no emit)      |
-| `pnpm docker:build`| Build production Docker image        |
+| Command             | Description                        |
+| ------------------- | ---------------------------------- |
+| `pnpm dev`          | Start development server           |
+| `pnpm build`        | Production build                   |
+| `pnpm start`        | Start production server            |
+| `pnpm lint`         | Run ESLint                         |
+| `pnpm db:generate`  | Regenerate Prisma client           |
+| `pnpm db:migrate`   | Create & apply database migrations |
+| `pnpm db:push`      | Push schema changes (no migration) |
+| `pnpm db:seed`      | Seed default admin user            |
+| `pnpm typecheck`    | TypeScript type check (no emit)    |
+| `pnpm docker:build` | Build production Docker image      |
 
 ## Deployment
 

@@ -1,18 +1,17 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { container } from "@/lib/di/container";
-import { SettlementList } from "./SettlementList";
+import { PageHeader } from '@/components/layout/page-header';
+import { container } from '@/lib/di/container';
+import { SettlementList } from './settlement-list';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default async function SettlementsPage() {
-  const [settlements, balances, accounts, persons, transactions] =
-    await Promise.all([
-      container.getSettlements.execute(),
-      container.getUnsettledBalances.execute(),
-      container.getAccounts.execute(),
-      container.getPersons.execute(),
-      container.getTransactions.execute(),
-    ]);
+  const [settlements, balances, accounts, persons, transactions] = await Promise.all([
+    container.getSettlements.execute(),
+    container.getUnsettledBalances.execute(),
+    container.getAccounts.execute(),
+    container.getPersons.execute(),
+    container.getTransactions.execute(),
+  ]);
 
   return (
     <div>
